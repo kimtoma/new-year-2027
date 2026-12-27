@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아웃룩 발송용 메일 본문 도우미 — 창문 너머 2027</title>
+<style>
+  :root{--bg:#f5efe4;--card:#fffdf8;--ink:#2c1d15;--muted:#6d5749;--red:#c6372b;--red-dark:#9e261c;--border:#e5d7c1}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 16px 56px;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6}
+  .wrap{max-width:680px;margin:0 auto}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 24px;margin-bottom:20px;box-shadow:0 8px 28px rgba(44,29,21,.07)}
+  h1{margin:0 0 6px;font-size:20px;letter-spacing:-.02em}
+  .sub{margin:0 0 16px;font-size:14px;color:var(--muted)}
+  .subject-row{display:flex;gap:8px;align-items:center;background:#f8f2e7;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+  .subject-row code{flex:1;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);word-break:keep-all}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  button,.dl-btn{cursor:pointer;border:0;border-radius:10px;font-family:inherit;font-weight:700;font-size:14px;padding:11px 18px;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(198,55,43,.25)}
+  .btn-primary:hover{background:var(--red-dark)}
+  .btn-soft{background:#f2e7d5;color:var(--ink);border:1px solid var(--border)}
+  .btn-soft:hover{background:#eadbc2}
+  .status{margin:12px 0 0;font-size:13.5px;font-weight:700;color:#1d6d42;min-height:20px}
+  .tips{margin:14px 0 0;padding:12px 14px;background:#fbf6ec;border-radius:10px;border:1px dashed #dac7a8;font-size:13px;color:var(--muted)}
+  .tips ul{margin:4px 0 0;padding-left:18px}
+  .tips li{margin:3px 0}
+  .preview-label{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
+  .mail-frame{background:#ffffff;border:1px solid var(--border);border-radius:14px;padding:24px 16px;overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <h1>📮 아웃룩(Outlook) 연하장 발송 도우미</h1>
+    <p class="sub">아래 버튼을 눌러 <b>메일 본문을 복사</b>한 뒤, 아웃룩 새 메일 작성창에서 바로 <b>붙여넣기(Ctrl+V / ⌘+V)</b> 하시면 됩니다.</p>
+
+    <div class="subject-row">
+      <code id="subjectText">[2027 새해 인사] 창문 너머로 보내는 연하장입니다 🐑 (김경수 드림)</code>
+      <button type="button" class="btn-soft" id="copySubjectBtn" style="padding:7px 12px;font-size:13px">제목 복사</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" id="copyHtmlBtn">📋 아웃룩용 메일 본문 복사하기</button>
+      <a class="dl-btn btn-soft" href="./outlook-thumbnail.jpg" download="2027-yeonha-thumbnail.jpg">🖼️ 썸네일 이미지만 저장</a>
+      <a class="dl-btn btn-soft" href="./" target="_blank" rel="noopener">🪟 연하장 직접 열기 ↗</a>
+    </div>
+    <p class="status" id="statusMsg" role="status"></p>
+
+    <div class="tips">
+      <b>💡 아웃룩 단체 발송 체크리스트</b>
+      <ul>
+        <li><b>받는 사람(To)</b>에 본인(<code>kyungsoo.kim@kt.com</code>), 수신자 분들은 <b>숨은 참조(BCC)</b>에 넣어 주세요. (전체 회신 방지)</li>
+        <li>발송 전 <b>사내 PC 아웃룩</b>과 <b>개인 휴대폰</b>으로 나에게 테스트 발송해 링크 접속을 한 번 확인해 주세요.</li>
+        <li>동료가 아웃룩 웹메일을 쓰더라도 연하장 답장 화면에서 카드를 복사해 <b>받으신 메일에 바로 회신 → 붙여넣기</b> 할 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="preview-label">▼ 아웃룩에 붙여넣어질 실제 메일 본문 미리보기</p>
+  <div class="mail-frame" id="emailPayload">
+    <!-- Outlook-safe table email body -->
+    <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center" style="width:600px;max-width:100%;margin:0 auto;background-color:#fbf5ea;border:1px solid #e6d6bc;border-radius:14px;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#2f2018;">
+      <tr>
+        <td style="padding:28px 26px 16px 26px;text-align:left;font-size:15px;line-height:1.75;color:#2f2018;">
+          <p style="margin:0 0 10px 0;font-size:13px;font-weight:bold;color:#b83227;letter-spacing:0.04em;">丁未年 · 2027 붉은 양의 해</p>
+          <p style="margin:0 0 12px 0;font-size:15.5px;line-height:1.72;color:#2f2018;">
+            안녕하세요, Agentic AI Lab의 Agent플랫폼기획팀 <strong>김경수</strong>입니다.<br>
+            2026년 한 해 동안 함께 고민하고 응원해 주신 감사한 마음을 담아 2027년 새해 연하장을 보내드립니다.
+          </p>
+          <p style="margin:0;font-size:14px;line-height:1.65;color:#6b5243;">
+            아래 카드를 눌러 한지 창문을 열어 보세요. (PC·모바일 모두 가능하며, 우측 상단에서 소리를 켜시면 새해 BGM도 함께 들립니다 ♪)
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:6px 26px 14px 26px;text-align:center;">
+          <a href="https://kimtoma.github.io/new-year-2027/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;">
+            <img src="https://kimtoma.github.io/new-year-2027/outlook-thumbnail.jpg" width="548" alt="창문 너머에 2027년 새해가 와 있어요 — 클릭해서 연하장 보기" style="width:548px;max-width:100%;height:auto;display:block;border:1px solid #e2cfa9;border-radius:12px;">
+          </a>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:6px 26px 20px 26px;text-align:center;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
+            <tr>
+              <td align="center" bgcolor="#c6372b" style="background-color:#c6372b;border-radius:999px;">
+                <a href="https://kimtoma.github.io/new-year-2027/" target="_blank" rel="noopener" style="display:inline-block;padding:13px 34px;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;">
+                  2027년 새해 연하장 열어보기 &rarr;
+                </a>
+              </td>
+            </tr>
+          </table>
+          <p style="margin:10px 0 0 0;font-size:12.5px;color:#7a6252;">
+            이미지가 보이지 않으시면 아래 링크를 눌러 열어 주세요:<br>
+            <a href="https://kimtoma.github.io/new-year-2027/" target="_blank" rel="noopener" style="color:#b83227;text-decoration:underline;">https://kimtoma.github.io/new-year-2027/</a>
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:16px 26px 26px 26px;border-top:1px solid #e8dac2;font-size:14px;line-height:1.75;color:#4f3c31;text-align:left;">
+          <p style="margin:0 0 8px 0;">
+            다가오는 2027년 정미년(붉은 양의 해), 따뜻한 털옷을 두른 양처럼 포근하고 건강과 행복한 일들로 가득한 한 해가 되시길 진심으로 기원합니다.
+          </p>
+          <p style="margin:0;font-weight:bold;color:#2f2018;">
+            새해 복 많이 받으세요. 감사합니다! — 김경수 드림.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+const statusEl = document.getElementById('statusMsg');
+const payloadEl = document.getElementById('emailPayload');
+const subjectEl = document.getElementById('subjectText');
+
+document.getElementById('copySubjectBtn').onclick = async () => {
+  const txt = subjectEl.textContent.trim();
+  try {
+    await navigator.clipboard.writeText(txt);
+    statusEl.textContent = '✅ 메일 제목을 복사했어요! 아웃룩 제목 칸에 붙여넣어 주세요.';
+  } catch {
+    statusEl.textContent = '제목을 직접 드래그해 복사해 주세요.';
+  }
+};
+
+document.getElementById('copyHtmlBtn').onclick = async () => {
+  const html = payloadEl.innerHTML.trim();
+  const plain = [
+    '안녕하세요, Agentic AI Lab의 Agent플랫폼기획팀 김경수입니다.',
+    '2026년 한 해 동안 함께 고민하고 응원해 주신 감사한 마음을 담아 2027년 새해 연하장을 보내드립니다.',
+    '',
+    '👉 2027년 새해 연하장 열어보기: https://kimtoma.github.io/new-year-2027/',
+    '(PC·모바일 모두 가능 / 우측 상단에서 소리를 켜시면 새해 BGM이 함께 들립니다)',
+    '',
+    '다가오는 2027년 정미년(붉은 양의 해), 따뜻한 털옷을 두른 양처럼 포근하고 건강과 행복한 일들로 가득한 한 해가 되시길 진심으로 기원합니다.',
+    '새해 복 많이 받으세요. 감사합니다! — 김경수 드림.'
+  ].join('\n');
+
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })
+      ]);
+      statusEl.textContent = '✅ 아웃룩용 메일 본문을 복사했어요! 이제 아웃룩 메일 본문에서 Ctrl+V (또는 ⌘+V) 하시면 됩니다.';
+      return;
+    }
+  } catch {}
+
+  const range = document.createRange();
+  range.selectNodeContents(payloadEl);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  try {
+    document.execCommand('copy');
+    sel.removeAllRanges();
+    statusEl.textContent = '✅ 아웃룩용 메일 본문을 복사했어요! 이제 아웃룩 메일 본문에서 Ctrl+V (또는 ⌘+V) 하시면 됩니다.';
+  } catch {
+    statusEl.textContent = '아래 미리보기 영역이 선택되었습니다. Ctrl+C (또는 ⌘+C)로 복사해 주세요.';
+  }
+};
+</script>
+</body>
+</html>
