@@ -440,18 +440,46 @@ dialog#letter{
   box-shadow:0 2px 5px rgba(34,20,12,.14);
 }
 .form-col{display:flex;flex-direction:column;gap:10px}
+.form-fields{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-a.btn{
+a.btn,button.btn-primary{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:50px;width:100%;padding:10px 22px;border-radius:999px;
   background:linear-gradient(180deg,#d84537,var(--red));color:#fff;
   font-size:16px;font-weight:700;text-decoration:none;letter-spacing:.01em;
-  box-shadow:0 8px 22px rgba(158,38,28,.28);
-  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+  box-shadow:0 8px 22px rgba(158,38,28,.28),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease,opacity .16s ease;
 }
-a.btn svg{width:18px;height:18px;display:block;flex:none}
-a.btn:hover{filter:brightness(.96);transform:translateY(-1px);box-shadow:0 10px 26px rgba(158,38,28,.34)}
-a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+a.btn svg,button.btn-primary svg{width:18px;height:18px;display:block;flex:none}
+a.btn:hover,button.btn-primary:hover:not(:disabled){filter:brightness(.96);transform:translateY(-1px);box-shadow:0 10px 26px rgba(158,38,28,.34)}
+a.btn:focus-visible,button.btn-primary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button.btn-primary:disabled{opacity:.72;cursor:wait;transform:none}
+.alt-mail-wrap{display:flex;justify-content:center;margin:-2px 0 0}
+a.alt-mail-link{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  font-size:13px;font-weight:600;color:var(--ink-soft);text-decoration:none;
+  border:1px solid rgba(197,173,140,.58);background:rgba(255,252,245,.72);
+  transition:background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+a.alt-mail-link svg{width:14px;height:14px;display:block;flex:none;opacity:.85}
+a.alt-mail-link:hover{background:#f3e4ca;color:var(--ink);border-color:rgba(179,144,104,.82)}
+a.alt-mail-link.attention{border-color:var(--red);color:var(--red-deep);background:#fff5f2;box-shadow:0 0 0 2px rgba(198,55,43,.16)}
+.send-done{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:26px 18px 22px;border-radius:16px;text-align:center;
+  background:rgba(255,252,245,.86);border:1.5px solid rgba(217,169,84,.58);
+  box-shadow:inset 0 0 0 4px rgba(255,252,245,.65);
+}
+.send-done-badge{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(180deg,#39945f,#29774b);color:#fff;
+  box-shadow:0 8px 20px rgba(41,119,75,.28);
+}
+.send-done-badge svg{width:24px;height:24px;display:block}
+.send-done h2{margin:2px 0 0;font-size:18px;font-weight:700;color:var(--ink)}
+.send-done p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
+.send-done-actions{display:flex;gap:8px;margin-top:6px;width:100%;justify-content:center}
+.send-done-actions button{min-height:40px;padding:7px 16px;font-size:13.5px}
 dialog button.line{
   background:rgba(255,252,245,.78);color:var(--ink);
   box-shadow:inset 0 0 0 1.3px #cbb495;
@@ -465,16 +493,16 @@ dialog button.line.on{
 #reply fieldset button{font-weight:500;min-height:35px;padding:4px 8px;font-size:12.3px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .msg-box{position:relative;margin:0}
 textarea{
-  display:block;width:100%;min-height:84px;padding:10px 42px 10px 12px;margin:0;
+  display:block;width:100%;min-height:80px;padding:10px 42px 10px 12px;margin:0;
   border:1.4px solid #cbb495;border-radius:12px;background:#fffcf5;color:var(--ink);
   font:inherit;font-size:14.2px;line-height:1.52;resize:vertical;
 }
 textarea:focus-visible{outline:3px solid var(--red);outline-offset:1px}
-.sender-row{display:block;margin:0}
+.sender-row{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin:0}
 .sender-row input{
-  display:block;width:100%;height:38px;padding:6px 12px;
+  display:block;width:100%;height:38px;padding:6px 11px;
   border:1.4px solid #cbb495;border-radius:10px;background:#fffcf5;color:var(--ink);
-  font:inherit;font-size:13.8px;
+  font:inherit;font-size:13.4px;
 }
 .sender-row input:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 .copy-icon{
@@ -488,7 +516,7 @@ textarea:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 .copy-icon:hover{background:#eddcc0;color:var(--ink);transform:none;box-shadow:0 2px 8px rgba(45,26,16,.14)}
 .copy-icon.copied{background:#2d7a4f;color:#fff;border-color:#2d7a4f}
 .copy-icon svg{width:15px;height:15px;display:block}
-#to{font-size:12.5px;line-height:1.45;margin:-2px 0 0;text-align:center;color:var(--ink-soft);overflow-wrap:anywhere}
+#to{font-size:12px;line-height:1.45;margin:-4px 0 0;text-align:center;color:var(--ink-soft);overflow-wrap:anywhere}
 #to a{color:var(--red-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #to a:hover{color:var(--red)}
 
@@ -654,27 +682,51 @@ body.viewer-mode{
       <div id="themeGrid" class="theme-grid" role="radiogroup" aria-label="답장 카드 디자인"></div>
     </div>
     <div class="form-col">
-      <fieldset id="picks"><legend class="sr-only">인사 문구 선택</legend></fieldset>
-      <div class="msg-box">
-        <textarea id="msg" aria-label="답장 내용" placeholder="직접 쓰셔도 좋아요"></textarea>
-        <button id="copy" type="button" class="copy-icon" aria-label="내용 복사" title="내용 복사">
-          <svg id="copySvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2.2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      <div id="formFields" class="form-fields">
+        <fieldset id="picks"><legend class="sr-only">인사 문구 선택</legend></fieldset>
+        <div class="msg-box">
+          <textarea id="msg" aria-label="답장 내용" placeholder="직접 쓰셔도 좋아요"></textarea>
+          <button id="copy" type="button" class="copy-icon" aria-label="내용 복사" title="내용 복사">
+            <svg id="copySvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2.2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+        </div>
+        <div class="sender-row">
+          <input id="sender" type="text" maxlength="24" aria-label="보내는 사람" placeholder="보내는 분 (선택)">
+          <input id="senderEmail" type="email" maxlength="80" aria-label="회신 이메일" placeholder="회신 이메일 (선택)">
+        </div>
+        <div class="row">
+          <button id="sendDirect" type="button" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+            <span id="sendDirectLabel">답장 바로 보내기</span>
+          </button>
+        </div>
+        <div class="alt-mail-wrap">
+          <a id="mail" class="alt-mail-link" href="mailto:kyungsoo.kim@kt.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>
+            </svg>
+            내 메일 앱으로 직접 보내기
+          </a>
+        </div>
+        <p id="to" role="status">답장 카드 링크 자동 포함 · <a id="mailInline" href="mailto:kyungsoo.kim@kt.com">kyungsoo.kim@kt.com</a></p>
+      </div>
+      <div id="sendDone" class="send-done" hidden role="status" aria-live="polite">
+        <div class="send-done-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
           </svg>
-        </button>
+        </div>
+        <h2>답장 카드를 보냈어요!</h2>
+        <p id="sendDoneDesc">김경수님 메일함으로 카드 이미지와 함께<br>소중한 새해 인사가 전달되었습니다.</p>
+        <div class="send-done-actions">
+          <button id="sendMore" type="button" class="line">하나 더 쓰기</button>
+          <button id="sendDoneClose" type="button">닫기</button>
+        </div>
       </div>
-      <div class="sender-row">
-        <input id="sender" type="text" maxlength="24" aria-label="보내는 사람" placeholder="보내는 분 (선택)">
-      </div>
-      <div class="row">
-        <a class="btn" id="mail" href="mailto:kyungsoo.kim@kt.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>
-          </svg>
-          메일로 보내기
-        </a>
-      </div>
-      <p id="to" role="status">답장 카드 링크 자동 포함 · <a id="mailInline" href="mailto:kyungsoo.kim@kt.com">kyungsoo.kim@kt.com</a></p>
     </div>
   </div>
 </dialog>
@@ -1925,10 +1977,18 @@ async function copyCardImageToClipboard(){
   }
 }
 
+/* ── 원클릭 인라인 이미지 답장 발송 (Google Apps Script 웹 앱 연동) ── */
+const REPLY_API_URL=''; // Apps Script 웹앱 배포 URL (https://script.google.com/macros/s/.../exec) 입력 시 즉시 활성화!
+const REPLY_API_TOKEN='ny2027-kimtoma';
+let isSendingDirect=false;
+
 let copyTimer=0,cardCopyTimer=0;
 const COPY_ICON_PATH='<rect x="9" y="9" width="13" height="13" rx="2.2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
 const CHECK_ICON_PATH='<path d="M20 6L9 17l-5-5"/>';
 function defaultReplyHint(){
+  if(REPLY_API_URL){
+    return '버튼 한 번으로 카드 이미지가 메일 본문에 바로 첨부돼요';
+  }
   return isTouch
     ?'답장 카드 링크 자동 포함 · 위 카드를 꾹 눌러 저장 가능'
     :'카드 자동 복사 & 링크 포함 · 메일에 <b>Ctrl+V</b>';
@@ -1936,12 +1996,95 @@ function defaultReplyHint(){
 function setReplyStatus(msg){
   $('to').innerHTML=`${msg} · <a id="mailInline" href="${mailHref()}">${TO}</a>`;
 }
+function resetSendDone(){
+  isSendingDirect=false;
+  $('sendDirect').disabled=false;
+  $('sendDirectLabel').textContent='답장 바로 보내기';
+  $('mail').classList.remove('attention');
+  $('formFields').hidden=false;
+  $('sendDone').hidden=true;
+  setReplyStatus(defaultReplyHint());
+}
+function showSendDone(senderName){
+  $('sendDoneDesc').innerHTML=senderName
+    ?`<b>${senderName.replace(/[<>&"']/g,'')}</b>님의 카드 이미지와 새해 인사가<br>김경수님 메일함으로 안전하게 전달되었습니다.`
+    :'김경수님 메일함으로 카드 이미지와 함께<br>소중한 새해 인사가 전달되었습니다.';
+  $('formFields').hidden=true;
+  $('sendDone').hidden=false;
+  try{if(soundOn){chime(523.25,0,.11);chime(659.25,.1,.11);chime(783.99,.2,.12);}}catch{}
+}
 if(isTouch){
   $('saveCard').title='카드 저장 / 공유';
   $('saveCard').setAttribute('aria-label','카드 저장 또는 공유');
 }
 mailLink(true);
 setReplyStatus(defaultReplyHint());
+
+$('sendDirect').onclick=async()=>{
+  if(isSendingDirect)return;
+  if(!REPLY_API_URL){
+    // Apps Script URL 연결 전에는 보조 메일 앱 링크로 자연스럽게 폴백
+    $('mail').click();
+    return;
+  }
+  const message=$('msg').value.trim()||'새해 복 많이 받으세요!';
+  const sender=$('sender').value.trim().slice(0,24);
+  const senderEmail=$('senderEmail').value.trim().slice(0,80);
+  if(senderEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)){
+    setReplyStatus('회신 이메일 형식을 확인하거나 비워두고 보내 주세요');
+    $('senderEmail').focus();
+    return;
+  }
+  isSendingDirect=true;
+  $('sendDirect').disabled=true;
+  $('sendDirectLabel').textContent='카드 이미지와 함께 보내는 중…';
+  $('mail').classList.remove('attention');
+  setReplyStatus('카드 이미지를 렌더링해 메일로 보내고 있어요…');
+
+  try{
+    drawPostcard(replyCanvas,currentTheme,message,sender,false);
+    const imageBase64=replyCanvas.toDataURL('image/jpeg',.92);
+    const requestId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+    const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+    const tid=ctrl?setTimeout(()=>ctrl.abort(),18000):0;
+    const res=await fetch(REPLY_API_URL,{
+      method:'POST',
+      // CORS 프리플라이트(OPTIONS)를 피하기 위해 text/plain simple request 사용 (Google Apps Script 필수)
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({
+        token:REPLY_API_TOKEN,
+        requestId,
+        theme:currentTheme,
+        message,
+        sender,
+        senderEmail,
+        cardUrl:cardShareUrl(),
+        imageBase64
+      }),
+      redirect:'follow',
+      signal:ctrl?ctrl.signal:undefined
+    });
+    if(tid)clearTimeout(tid);
+    const data=await res.json().catch(()=>null);
+    if(!res.ok||(data&&data.ok===false)){
+      throw new Error((data&&data.error)||('http_'+res.status));
+    }
+    isSendingDirect=false;
+    $('sendDirect').disabled=false;
+    $('sendDirectLabel').textContent='답장 바로 보내기';
+    showSendDone(sender);
+  }catch(err){
+    console.warn('direct send failed:',err);
+    isSendingDirect=false;
+    $('sendDirect').disabled=false;
+    $('sendDirectLabel').textContent='답장 바로 보내기';
+    $('mail').classList.add('attention');
+    setReplyStatus('바로 보내기에 잠시 실패했어요 · 위 <b>내 메일 앱으로 직접 보내기</b>를 이용해 주세요');
+  }
+};
+
+$('sendMore').onclick=resetSendDone;
+$('sendDoneClose').onclick=()=>closeDialog($('reply'));
 
 $('copyCard').onclick=async()=>{
   const{ok}=await copyCardImageToClipboard();
@@ -1996,7 +2139,7 @@ $('mail').onclick=async e=>{
   setTimeout(()=>{location.href=href},120);
 };
 
-function answer(){mailLink(true);$('reply').showModal()}
+function answer(){resetSendDone();mailLink(true);$('reply').showModal()}
 $('answer').onclick=answer;
 $('back').onclick=()=>closeDialog($('reply'));
 $('copy').onclick=async()=>{
