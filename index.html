@@ -2053,6 +2053,7 @@ $('sendDirect').onclick=async()=>{
       headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({
         token:REPLY_API_TOKEN,
+        edition:'kt',
         requestId,
         theme:currentTheme,
         message,
